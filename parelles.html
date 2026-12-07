@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paraules i dibuixos · El cos humà</title>
+<style>
+:root{color-scheme:light;--green:#10594f;--ink:#1d3534;--paper:#fbfcf8;--edge:#b6c8bd;font-family:system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}header{background:#113f3d;color:white}header>div,main{max-width:790px;margin:auto;padding:26px clamp(16px,4vw,36px)}.top,.round,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.topic{color:#d0f0bf;font-weight:650}nav a{color:white;text-underline-offset:.2em}h1,h2,.word{font-family:Georgia,serif}h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:20px 0 10px}p{line-height:1.55}header p{margin:0}h2{font-size:1.6rem;margin:0}h3{margin:0 0 12px}.round span{font-variant-numeric:tabular-nums}main{padding-bottom:54px}.status{margin:12px 0;color:#315d50;font-weight:600;min-height:1.55em}.board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(36px,.46fr) minmax(0,1fr);margin:14px 0 20px}.col{display:grid;grid-template-rows:repeat(5,82px);gap:10px}.wires{width:100%;height:100%;overflow:visible;pointer-events:none}.wires path{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #d88a26;outline-offset:3px}.tile{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:5px;border:1.5px solid var(--edge);background:white;border-radius:12px}.word{font-size:clamp(1.09rem,3.8vw,1.55rem);font-weight:bold}.tile[data-linked]{border-color:var(--pair);box-shadow:inset 4px 0 0 var(--pair)}.tile[aria-pressed=true]{border:3px solid var(--green);background:#e2eee4}.pic{height:72px;width:72px;border-radius:12px;background:#f0f3e8}.letter,.number{font:700 .82rem system-ui;min-width:1.5em;color:#3d5d53}.letter{position:absolute;left:8px;top:6px}.number{border-radius:50%;background:#edf3ed;line-height:1.5em}.word{justify-content:flex-start;padding-inline:12px}.tile:disabled{opacity:1;cursor:default}.primary{background:var(--green);color:white;border:0;border-radius:8px;padding:13px 20px;font-weight:650}.controls{justify-content:flex-end}.review{margin:18px 0;padding:16px;background:#eff4e9;border-radius:12px}.review ul{list-style:none;padding:0;margin:6px 0}.review li{display:flex;align-items:center;gap:12px;border-top:1px solid #cbd9cb;padding:6px 0}.review svg{width:45px;height:45px;flex:none}.review small{display:block;color:#4a5b52}.review h2:focus,.round h2:focus{outline:none}[hidden]{display:none!important}
+@media(max-width:450px){.col{grid-template-rows:repeat(5,70px)}.pic{width:62px;height:62px}.word{padding-inline:6px;gap:5px}.letter{left:5px;top:3px}.board{grid-template-columns:minmax(0,1.18fr) 32px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="top"><span class="topic">Valencià · El cos humà</span><nav aria-label="Altres activitats"><a href="index.html">Troba la tònica</a></nav></div>
+<h1>Paraules i dibuixos</h1><p>Toca una paraula i el dibuix que li correspon. La part del cos que busques està marcada en taronja.</p></div></header>
+<main><section id="play"><div class="round"><h2 id="roundTitle" tabindex="-1"></h2><span id="count"></span></div>
+<p class="status" id="status" role="status"></p>
+<div class="board"><div class="col" id="words" role="group" aria-label="Paraules"></div>
+<svg class="wires" id="wires" aria-hidden="true"></svg>
+<div class="col" id="pictures" role="group" aria-label="Dibuixos"></div></div></section>
+<section class="review" id="review" hidden><h2 tabindex="-1" id="reviewTitle"></h2><p id="grade"></p><ul id="solutions"></ul></section>
+<div class="controls"><button class="primary" id="action" type="button">Comprova les parelles</button></div>
+<noscript>Activa JavaScript per a jugar.</noscript></main>
+<script>
+'use strict';
+const hints = {
+  "genoll": "Articulació que unix la cuixa i la cama.",
+  "ròtula": "Os menut situat a la part davantera del genoll.",
+  "tíbia": "Os més gros dels dos de la cama.",
+  "peroné": "Os prim del costat extern de la cama, al costat de la tíbia.",
+  "fèmur": "Os llarg de la cuixa, amb el cap arredonit i el genoll a l’altre extrem.",
+  "crani": "Conjunt d’ossos del cap, amb les cavitats dels ulls i del nas.",
+  "mandíbula": "Os inferior de la boca, davall de les dents.",
+  "pestanyes": "Pèls que creixen a la vora de la parpella.",
+  "menovell": "Dit més menut de la mà, a l’extrem oposat al polze.",
+  "canell": "Unió entre la mà i l’avantbraç.",
+  "estèrnum": "Os vertical situat al centre del pit, entre les costelles.",
+  "clavícula": "Os corbat que unix l’estèrnum amb el muscle.",
+  "vèrtebra": "Un dels ossos de la columna, vist des de dalt, amb un forat central.",
+  "avantbraç": "Tram del braç comprés entre el colze i el canell.",
+  "colze": "Articulació per on es doblega el braç.",
+  "muscle": "Zona superior on el braç s’unix al tronc.",
+  "galta": "Part lateral de la cara, davall de l’ull.",
+  "pulmó": "Un dels dos pulmons, a un costat del pit.",
+  "tràquea": "Conducte que baixa pel coll i es dividix en els dos bronquis.",
+  "taló": "Part posterior del peu que toca terra darrere del turmell."
+};
+const $ = id => document.getElementById(id);
+const colors = ['#247370','#995536','#695695','#87671f','#4f6e96'];
+const letters = ['A','B','C','D','E'];
+const size = 5;
+let deck, start, words, drawings, selected, matches, history, checked;
+
+function shuffled(items){
+  const copy = items.slice();
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function icon(word, cls){
+  return `<svg class="${cls}" viewBox="0 0 80 80" aria-hidden="true"><use href="cos-huma.svg#pic-${word}"></use></svg>`;
+}
+function tile(side,i,content){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className=side==='word'?'tile word':'tile';
+  button.innerHTML=content;
+  button.addEventListener('click',()=>choose(side,i));
+  return button;
+}
+function newGame(){
+  deck=shuffled(Object.keys(hints));
+  history=[];
+  start=0;
+  nextBoard();
+}
+function nextBoard(){
+  words=deck.slice(start,start+size);
+  drawings=shuffled(words);
+  if(drawings.every((w,i)=>w===words[i])) drawings.push(drawings.shift());
+  matches=Array(size).fill(null);
+  selected=null;
+  checked=false;
+  $('roundTitle').textContent=`Ronda ${1+start/size} de ${deck.length/size}`;
+  $('words').replaceChildren(...words.map((w,i)=>tile('word',i,`<span class="number" aria-hidden="true">${i+1}</span>${w}`)));
+  $('pictures').replaceChildren(...drawings.map((w,i)=>tile('picture',i,`<span class="letter">${letters[i]}</span>${icon(w,'pic')}`)));
+  $('play').hidden=false;
+  $('review').hidden=true;
+  $('action').textContent='Comprova les parelles';
+  $('status').textContent='Tria una parella. Pots canviar-la abans de comprovar.';
+  refresh();
+}
+function choose(side,i){
+  if(checked) return;
+  if(!selected || selected.side===side){
+    selected=selected?.i===i && selected.side===side ? null : {side,i};
+    $('status').textContent=!selected?'Tria una parella.':side==='word'?`Quin dibuix correspon a «${words[i]}»?`:`Quina paraula correspon al dibuix ${letters[i]}?`;
+  } else {
+    const w=side==='word'?i:selected.i;
+    const d=side==='picture'?i:selected.i;
+    const previous=matches.indexOf(d);
+    if(previous!==-1) matches[previous]=null;
+    matches[w]=d;
+    selected=null;
+    $('status').textContent=`Has unit «${words[w]}» amb el dibuix ${letters[d]}.`;
+  }
+  refresh();
+}
+function refresh(){
+  $('count').textContent=`${matches.filter(x=>x!==null).length} de ${size} parelles`;
+  for(const [side,id] of [['word','words'],['picture','pictures']]){
+    [...$(id).children].forEach((btn,i)=>{
+      const w=side==='word'?i:matches.indexOf(i);
+      const linked=w>=0 && matches[w]!==null;
+      btn.toggleAttribute('data-linked',linked);
+      btn.style.setProperty('--pair',colors[w] || colors[0]);
+      btn.setAttribute('aria-pressed',String(selected?.side===side && selected.i===i));
+      const name=side==='word'?words[i]:`Dibuix ${letters[i]}. ${hints[drawings[i]]}`;
+      btn.setAttribute('aria-label',linked?`${name}. Parella ${w+1}–${letters[matches[w]]}.`:name);
+      btn.disabled=checked;
+    });
+  }
+  drawLines();
+}
+function drawLines(){
+  const box=$('wires').getBoundingClientRect();
+  if(!box.width) return;
+  const mid=el=>{const r=el.getBoundingClientRect();return r.top-box.top+r.height/2};
+  $('wires').innerHTML=matches.map((d,w)=>{
+    if(d===null) return '';
+    const y=mid($('words').children[w]),z=mid($('pictures').children[d]),x=box.width;
+    return `<path stroke="${colors[w]}" d="M0 ${y} C${x*.45} ${y}, ${x*.55} ${z}, ${x} ${z}"/>`;
+  }).join('');
+}
+function checkBoard(){
+  if(matches.includes(null)){
+    $('status').textContent='Encara queden parelles per unir.';
+    $('words').children[matches.indexOf(null)].focus();
+    return;
+  }
+  checked=true;
+  selected=null;
+  const round=words.map((word,i)=>({word,choice:letters[matches[i]],answer:letters[drawings.indexOf(word)]}));
+  history.push(...round);
+  const last=start+size===deck.length;
+  const results=last?history:round;
+  const correct=results.filter(item=>item.choice===item.answer).length;
+  refresh();
+  $('reviewTitle').textContent=last?'Resultat final':'Solucions de la ronda';
+  $('grade').textContent=last?`Nota: ${(correct*10/deck.length).toLocaleString('ca-ES')} / 10 · ${correct} de ${deck.length} encerts.`:`Has encertat ${correct} de ${size} parelles.`;
+  $('solutions').innerHTML=results.map(({word,choice,answer},i)=>{
+    const prefix=last?`Ronda ${1+Math.floor(i/size)} · `:'';
+    const detail=choice===answer?'Encert!':`Havies triat ${choice}. La resposta correcta era ${answer}.`;
+    return `<li>${icon(word,'')}<div><strong>${word}</strong><small>${prefix}${detail}</small></div></li>`;
+  }).join('');
+  $('review').hidden=false;
+  $('status').textContent='Ronda completada.';
+  $('action').textContent=last?'Torna a jugar':'Ronda següent';
+  $('reviewTitle').focus();
+}
+$('action').addEventListener('click',()=>{
+  if(!checked){checkBoard();return;}
+  if(start+size===deck.length) newGame(); else {start+=size;nextBoard();}
+  $('roundTitle').focus();
+});
+newGame();
+new ResizeObserver(drawLines).observe($('words'));
+</script></body></html>
