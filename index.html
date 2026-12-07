@@ -9,9 +9,20 @@
 @media(max-width:660px){header>div,main{padding-left:18px;padding-right:18px}.row{grid-template-columns:1.6rem 1fr;padding:15px 0;gap:8px}.choices{grid-column:1/-1}.choice{flex:1}.choice span{min-width:0;padding:10px 3px}.feedback{grid-column:1/-1}.guide{gap:5px 16px}.heading{gap:6px}.heading h2{font-size:1.5rem}}
 
 .word-wrap{display:flex;align-items:center;gap:14px;min-width:0}
-.anatomy{width:64px;height:64px;flex:none;border-radius:14px;background:#f0f3e8}
-@media(min-width:661px) and (max-width:780px){.choice span{min-width:0;padding:10px}.word-wrap{gap:7px}.anatomy{width:54px;height:54px}}
+.anatomy{width:clamp(88px,12vw,124px);height:104px;object-fit:contain;flex:none;background:white;border-radius:10px;padding:3px}
+@media(min-width:661px) and (max-width:780px){.choice span{min-width:0;padding:10px}.word-wrap{gap:7px}.anatomy{width:80px;height:84px}}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.topline a{color:white;text-underline-offset:.2em;font-size:.95rem}
+.credits{margin:36px 0 0;font-size:.9rem}.credits a{color:#315d50;text-underline-offset:.2em}
+img[src$="/genoll.webp"],
+img[src$="/pestanyes.webp"],
+img[src$="/menovell.webp"],
+img[src$="/rotula.webp"],
+img[src$="/avantbrac.webp"],
+img[src$="/colze.webp"],
+img[src$="/galta.webp"],
+img[src$="/canell.webp"],
+img[src$="/muscle.webp"],
+img[src$="/talo.webp"]{filter:saturate(3.2)}
 </style>
 
 <header><div><div class="topline"><div class="topic">Valencià · El cos humà</div><nav aria-label="Altres activitats"><a href="parelles.html">Paraules i dibuixos</a></nav></div><h1>Troba la tònica</h1><p>Digues cada paraula en veu alta i tria si és aguda, plana o esdrúixola.</p></div></header>
@@ -22,7 +33,7 @@
 <section id="result" class="result" hidden><h2 id="score" tabindex="-1"></h2><p id="summary"></p><button id="restart" type="button">Torna a fer el test</button></section>
 <form id="test" novalidate><div id="rows"></div><div class="footer"><p class="warning" id="warning" role="alert"></p><button id="grade" type="submit">Corregeix el test</button></div></form>
 <noscript>Activa JavaScript per a fer el test.</noscript>
-</main>
+<p class="credits"><a href="credits.html">Crèdits de les il·lustracions</a></p></main>
 <script>
 'use strict';
 // Each entry contains its syllables and the zero-based index of its stressed syllable.
@@ -42,7 +53,7 @@ const drawingDescriptions = {
   "tíbia": "Os més gros dels dos de la cama.",
   "peroné": "Os prim del costat extern de la cama, al costat de la tíbia.",
   "fèmur": "Os llarg de la cuixa, amb el cap arredonit i el genoll a l’altre extrem.",
-  "crani": "Crani vist de front, amb les cavitats dels ulls i del nas.",
+  "crani": "Crani vist de costat, amb els ossos de diferents colors.",
   "mandíbula": "Os inferior de la boca, davall de les dents.",
   "pestanyes": "Pèls que creixen a la vora de la parpella.",
   "menovell": "Dit més menut de la mà, a l’extrem oposat al polze.",
@@ -68,7 +79,7 @@ const groups = words.map(({word}, i) => {
   const row = document.createElement('div');
   row.className = 'row';
   row.innerHTML = `<span class="num" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
-    <div class="word-wrap"><svg class="anatomy" viewBox="0 0 80 80" role="img" aria-label="${drawingDescriptions[word]}"><use href="cos-huma.svg#pic-${word}"></use></svg><span class="word" id="word-${i}">${word}</span></div>
+    <div class="word-wrap"><img class="anatomy" src="imatges/${word.normalize('NFD').replace(/[\u0300-\u036f]/g, '')}.webp" alt="${drawingDescriptions[word]}"><span class="word" id="word-${i}">${word}</span></div>
     <div class="choices" role="radiogroup" aria-labelledby="word-${i}"></div>
     <p class="feedback" hidden></p>`;
   row.querySelector('.choices').innerHTML = types.map((type,k) =>

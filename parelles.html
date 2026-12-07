@@ -6,13 +6,24 @@
 <title>Paraules i dibuixos · El cos humà</title>
 <style>
 :root{color-scheme:light;--green:#10594f;--ink:#1d3534;--paper:#fbfcf8;--edge:#b6c8bd;font-family:system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-*{box-sizing:border-box}body{margin:0}header{background:#113f3d;color:white}header>div,main{max-width:790px;margin:auto;padding:26px clamp(16px,4vw,36px)}.top,.round,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.topic{color:#d0f0bf;font-weight:650}nav a{color:white;text-underline-offset:.2em}h1,h2,.word{font-family:Georgia,serif}h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:20px 0 10px}p{line-height:1.55}header p{margin:0}h2{font-size:1.6rem;margin:0}h3{margin:0 0 12px}.round span{font-variant-numeric:tabular-nums}main{padding-bottom:54px}.status{margin:12px 0;color:#315d50;font-weight:600;min-height:1.55em}.board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(36px,.46fr) minmax(0,1fr);margin:14px 0 20px}.col{display:grid;grid-template-rows:repeat(5,82px);gap:10px}.wires{width:100%;height:100%;overflow:visible;pointer-events:none}.wires path{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #d88a26;outline-offset:3px}.tile{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:5px;border:1.5px solid var(--edge);background:white;border-radius:12px}.word{font-size:clamp(1.09rem,3.8vw,1.55rem);font-weight:bold}.tile[data-linked]{border-color:var(--pair);box-shadow:inset 4px 0 0 var(--pair)}.tile[aria-pressed=true]{border:3px solid var(--green);background:#e2eee4}.pic{height:72px;width:72px;border-radius:12px;background:#f0f3e8}.letter,.number{font:700 .82rem system-ui;min-width:1.5em;color:#3d5d53}.letter{position:absolute;left:8px;top:6px}.number{border-radius:50%;background:#edf3ed;line-height:1.5em}.word{justify-content:flex-start;padding-inline:12px}.tile:disabled{opacity:1;cursor:default}.primary{background:var(--green);color:white;border:0;border-radius:8px;padding:13px 20px;font-weight:650}.controls{justify-content:flex-end}.review{margin:18px 0;padding:16px;background:#eff4e9;border-radius:12px}.review ul{list-style:none;padding:0;margin:6px 0}.review li{display:flex;align-items:center;gap:12px;border-top:1px solid #cbd9cb;padding:6px 0}.review svg{width:45px;height:45px;flex:none}.review small{display:block;color:#4a5b52}.review h2:focus,.round h2:focus{outline:none}[hidden]{display:none!important}
-@media(max-width:450px){.col{grid-template-rows:repeat(5,70px)}.pic{width:62px;height:62px}.word{padding-inline:6px;gap:5px}.letter{left:5px;top:3px}.board{grid-template-columns:minmax(0,1.18fr) 32px minmax(0,1fr)}}
+*{box-sizing:border-box}body{margin:0}header{background:#113f3d;color:white}header>div,main{max-width:790px;margin:auto;padding:26px clamp(16px,4vw,36px)}.top,.round,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.topic{color:#d0f0bf;font-weight:650}nav a{color:white;text-underline-offset:.2em}h1,h2,.word{font-family:Georgia,serif}h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:20px 0 10px}p{line-height:1.55}header p{margin:0}h2{font-size:1.6rem;margin:0}h3{margin:0 0 12px}.round span{font-variant-numeric:tabular-nums}main{padding-bottom:54px}.status{margin:12px 0;color:#315d50;font-weight:600;min-height:1.55em}.board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(36px,.46fr) minmax(0,1fr);margin:14px 0 20px}.col{display:grid;grid-template-rows:repeat(5,119px);gap:10px}.wires{width:100%;height:100%;overflow:visible;pointer-events:none}.wires path{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #d88a26;outline-offset:3px}.tile{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:5px;border:1.5px solid var(--edge);background:white;border-radius:12px}.word{font-size:clamp(1.09rem,3.8vw,1.55rem);font-weight:bold}.tile[data-linked]{border-color:var(--pair);box-shadow:inset 4px 0 0 var(--pair)}.tile[aria-pressed=true]{border:3px solid var(--green);background:#e2eee4}.pic{height:105px;width:calc(100% - 34px);object-fit:contain;background:white}.letter,.number{font:700 .82rem system-ui;min-width:1.5em;color:#3d5d53}.letter{position:absolute;left:8px;top:6px}.number{border-radius:50%;background:#edf3ed;line-height:1.5em}.word{justify-content:flex-start;padding-inline:12px}.tile:disabled{opacity:1;cursor:default}.primary{background:var(--green);color:white;border:0;border-radius:8px;padding:13px 20px;font-weight:650}.controls{justify-content:flex-end}.review{margin:18px 0;padding:16px;background:#eff4e9;border-radius:12px}.review ul{list-style:none;padding:0;margin:6px 0}.review li{display:flex;align-items:center;gap:12px;border-top:1px solid #cbd9cb;padding:6px 0}.review img{width:76px;height:70px;object-fit:contain;flex:none}.review small{display:block;color:#4a5b52}.review h2:focus,.round h2:focus{outline:none}[hidden]{display:none!important}
+@media(max-width:450px){.col{grid-template-rows:repeat(5,98px)}.pic{width:calc(100% - 22px);height:83px}.word{padding-inline:6px;gap:5px}.letter{left:5px;top:3px}.board{grid-template-columns:minmax(0,1.18fr) 32px minmax(0,1fr)}}
+.credits{margin:36px 0 0;font-size:.9rem}.credits a{color:#315d50;text-underline-offset:.2em}
+img[src$="/genoll.webp"],
+img[src$="/pestanyes.webp"],
+img[src$="/menovell.webp"],
+img[src$="/rotula.webp"],
+img[src$="/avantbrac.webp"],
+img[src$="/colze.webp"],
+img[src$="/galta.webp"],
+img[src$="/canell.webp"],
+img[src$="/muscle.webp"],
+img[src$="/talo.webp"]{filter:saturate(3.2)}
 </style>
 </head>
 <body>
 <header><div><div class="top"><span class="topic">Valencià · El cos humà</span><nav aria-label="Altres activitats"><a href="index.html">Troba la tònica</a></nav></div>
-<h1>Paraules i dibuixos</h1><p>Toca una paraula i el dibuix que li correspon. La part del cos que busques està marcada en taronja.</p></div></header>
+<h1>Paraules i dibuixos</h1><p>Toca una paraula i el dibuix que li correspon. Fixa’t en les fletxes i en les parts destacades amb color.</p></div></header>
 <main><section id="play"><div class="round"><h2 id="roundTitle" tabindex="-1"></h2><span id="count"></span></div>
 <p class="status" id="status" role="status"></p>
 <div class="board"><div class="col" id="words" role="group" aria-label="Paraules"></div>
@@ -20,7 +31,7 @@
 <div class="col" id="pictures" role="group" aria-label="Dibuixos"></div></div></section>
 <section class="review" id="review" hidden><h2 tabindex="-1" id="reviewTitle"></h2><p id="grade"></p><ul id="solutions"></ul></section>
 <div class="controls"><button class="primary" id="action" type="button">Comprova les parelles</button></div>
-<noscript>Activa JavaScript per a jugar.</noscript></main>
+<noscript>Activa JavaScript per a jugar.</noscript><p class="credits"><a href="credits.html">Crèdits de les il·lustracions</a></p></main>
 <script>
 'use strict';
 const hints = {
@@ -60,7 +71,7 @@ function shuffled(items){
   return copy;
 }
 function icon(word, cls){
-  return `<svg class="${cls}" viewBox="0 0 80 80" aria-hidden="true"><use href="cos-huma.svg#pic-${word}"></use></svg>`;
+  return `<img class="${cls}" src="imatges/${word.normalize('NFD').replace(/[\u0300-\u036f]/g, '')}.webp" alt="">`;
 }
 function tile(side,i,content){
   const button=document.createElement('button');
