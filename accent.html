@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posa l’accent · Valencià</title>
+<style>
+:root{color-scheme:light;--green:#10594f;--dark:#113f3d;--ink:#203b38;--line:#bdd0c5;font:100%/1.5 system-ui,sans-serif;color:var(--ink);background:#fbfcf8}
+*{box-sizing:border-box}body{margin:0}header{background:var(--dark);color:white}header>div,main{max-width:780px;margin:auto;padding:26px clamp(16px,4vw,36px)}nav,.top,.actions,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top,.meta{justify-content:space-between}nav a{color:white;text-underline-offset:.2em}.topic{color:#d0f0bf;font-weight:650}h1,h2,.letters{font-family:Georgia,serif}h1{font-size:clamp(2.6rem,6vw,4rem);line-height:1.04;letter-spacing:-.04em;margin:22px 0 12px}header p{margin:0}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,30px)}h2{font-size:1.6rem;margin:0}.meta span{font-variant-numeric:tabular-nums}.track{height:6px;border-radius:4px;background:#dbe7db;overflow:hidden;margin:12px 0 22px}.track span{display:block;height:100%;width:0;background:#167467}.letters{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;font-size:clamp(1.7rem,6vw,3rem);margin:18px 0 8px;line-height:1.35}.letters button{font:inherit;border:0;border-bottom:3px solid #559582;border-radius:6px 6px 0 0;background:#edf5ee;padding:0 .06em;min-width:.84em;color:var(--green)}.letters button[aria-pressed=true]{background:var(--green);color:white}.hint{text-align:center;color:#476357;margin:4px 0 16px}.tools,.choices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}.choices{margin:12px 0}.choices button{font-size:1.35rem}.tools{margin:12px 0 20px}button,input{font:inherit}button{border:1px solid #9db5ac;border-radius:8px;background:white;color:var(--ink);padding:9px 14px;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c46b24;outline-offset:3px}.primary{background:var(--green);border-color:var(--green);color:white;font-weight:650}label{display:block;font-weight:650}input{width:100%;margin:5px 0 8px;border:1px solid #869e93;border-radius:8px;padding:11px;font-size:1.12rem}.actions{justify-content:space-between;margin-top:12px}.actions .primary{margin-left:auto}.message{color:#903e28;font-weight:650;margin:0}.result{margin-bottom:16px}.result p{margin:6px 0 16px}.solution{padding:10px 0;border-top:1px solid var(--line)}.solution p{margin:1px 0}.note{font-size:.92rem;color:#425b51}.wrong{color:#933e26}.good{color:#17624f}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}
+</style></head>
+<body><header><div><div class="top"><span class="topic">Valencià · Ortografia</span><nav aria-label="Altres activitats"><a href="index.html">Troba la tònica</a><a href="parelles.html">Paraules i dibuixos</a></nav></div>
+<h1>Posa l’accent</h1><p>Toca la vocal que vols accentuar o tria «Sense accent». També pots escriure la paraula sencera.</p></div></header>
+<main><section id="quiz" class="card"><div class="meta"><h2 id="group" tabindex="-1"></h2><span id="position"></span></div><div class="track" aria-hidden="true"><span id="bar"></span></div>
+<div class="letters" id="letters"></div><p class="hint" id="hint"></p><div id="variants" class="choices" aria-label="Tria l’accent" hidden></div>
+<div class="tools"><button id="plain" type="button">Sense accent</button></div>
+<form id="answerForm"><label for="answer">La teua resposta</label><input id="answer" name="answer" required maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false"><p id="message" class="message" role="alert"></p>
+<div class="actions"><button id="back" type="button">Anterior</button><button id="next" class="primary" type="submit">Següent</button></div></form></section>
+<section id="results" class="card" hidden><div class="result"><h2 id="score" tabindex="-1"></h2><p id="summary"></p><button id="again" class="primary">Torna a fer el test</button></div><h2>Solucions</h2><div id="solutions"></div></section>
+<noscript>Activa JavaScript per a fer l’activitat.</noscript></main>
+<script>
+'use strict';
+const words = [
+  ['balcó','vocal'], ['italià','vocal','Gentilici. Luca és de Roma i parla este idioma.'],
+  ['patins','-ins'], ['futbol','-l'], ['violí','vocal','Instrument de corda que es toca amb un arquet.'],
+  ['graciós','-ós'], ['didal','-l'], ['clatell','-ll'], ['pretén','-én','Del verb pretendre. Ella vol aconseguir una cosa.'], ['maluc','-c'],
+  ['escola','vocal'], ['fàcil','-l'], ['examen','-en'], ['telèfon','-on'], ['omòplat','-t'],
+  ['cardíac','-c'], ['cama','vocal'], ['músic','-c','Persona que toca un instrument.'], ['alegre','vocal'], ['trompeta','vocal']
+];
+const accents = {a:['à'], e:['è','é'], i:['í'], o:['ò','ó'], u:['ú']};
+const $ = id => document.getElementById(id);
+const baseForm = word => word.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const normal = value => value.trim().normalize('NFC').toLocaleLowerCase('ca');
+const typeAt = i => i < 10 ? 'aguda' : 'plana';
+const matches = (value, word) => normal(value) === word;
+let answers = words.map(()=>''), index = 0;
+const input = $('answer');
+function save(value){
+  input.value=value;
+  answers[index]=value;
+  $('message').textContent='';
+}
+function vocalOptions(word, i, button){
+  const options=accents[word[i]];
+  const apply = accent => {
+    save(word.slice(0,i)+accent+word.slice(i+1));
+    $('variants').hidden=true;
+    $('letters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    input.focus();
+  };
+  if(options.length===1){apply(options[0]);return;}
+  $('letters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  const buttons=options.map(accent=>{
+    const b=document.createElement('button');b.type='button';b.textContent=accent;
+    b.setAttribute('aria-label',accent+' amb accent '+('èò'.includes(accent)?'obert':'tancat'));
+    b.onclick=()=>apply(accent);return b;
+  });
+  $('variants').replaceChildren(...buttons);$('variants').hidden=false;buttons[0].focus();
+}
+function render(){
+  const [solution,,hint]=words[index],word=baseForm(solution);
+  $('group').textContent=index<10?'Paraules agudes':'Paraules planes';
+  $('position').textContent=`Paraula ${index+1} de ${words.length}`;
+  $('bar').style.width=((index+1)/words.length*100)+'%';
+  $('hint').textContent=hint || ''; $('hint').hidden=!hint;
+  $('letters').replaceChildren(...Array.from(word,(ch,i)=>{
+    if(!accents[ch]) return document.createTextNode(ch);
+    const b=document.createElement('button');b.type='button';b.textContent=ch;
+    b.setAttribute('aria-label',`Accentua la ${ch} de «${word}», lletra ${i+1}`);b.setAttribute('aria-pressed','false');
+    b.onclick=()=>vocalOptions(word,i,b);return b;
+  }));
+  $('variants').hidden=true;input.value=answers[index];input.setAttribute('aria-label','La teua resposta per a '+word);
+  $('message').textContent='';$('back').disabled=index===0;
+  $('next').textContent=index===words.length-1?'Corregeix el test':'Següent';
+}
+function note(i){
+  const [word,end]=words[i],accented=baseForm(word)!==word;
+  const ending=end==='vocal'?'en vocal':'en '+end;
+  return `És ${typeAt(i)} i acaba ${ending}. ${accented?'Porta accent gràfic.':'S’escriu sense accent.'}`;
+}
+function finish(){
+  let correct=0;
+  const rows=words.map(([word],i)=>{
+    const right=matches(answers[i],word);if(right)correct++;
+    const row=document.createElement('div');row.className='solution';
+    const title=document.createElement('strong');title.textContent=(right?'✓ ':'✗ ')+word;title.className=right?'good':'wrong';row.append(title);
+    if(!right){const attempt=document.createElement('p');attempt.textContent='Havies escrit «'+answers[i].trim()+'».';row.append(attempt);}
+    const reason=document.createElement('p');reason.className='note';reason.textContent=note(i);row.append(reason);return row;
+  });
+  $('score').textContent='Nota: '+(10*correct/words.length).toLocaleString('ca-ES')+' / 10';
+  $('summary').textContent=`Has encertat ${correct} de ${words.length} paraules.`;$('solutions').replaceChildren(...rows);
+  $('quiz').hidden=true;$('results').hidden=false;$('score').focus();
+}
+function clearSelection(){
+  $('variants').hidden=true;$('letters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+input.addEventListener('input',()=>{answers[index]=input.value;clearSelection();$('message').textContent='';});
+$('plain').onclick=()=>{clearSelection();save(baseForm(words[index][0]));input.focus();};
+$('back').onclick=()=>{if(index>0){answers[index]=input.value;index--;render();$('group').focus();}};
+$('answerForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!input.value.trim()){ $('message').textContent='Escriu la paraula o tria «Sense accent».';input.focus();return;}
+  answers[index]=input.value;
+  if(index===words.length-1){finish();return;}
+  index++;render();$('group').focus();
+});
+$('answerForm').noValidate=true;
+$('again').onclick=()=>{answers=words.map(()=>'');index=0;$('results').hidden=true;$('quiz').hidden=false;render();$('group').focus();};
+render();
+</script></body></html>
