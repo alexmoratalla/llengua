@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ca-valencia">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troba la tònica · El cos humà</title>
+<style>
+:root{color-scheme:light;--ink:#172e31;--teal:#086155;--line:#c8d8d1;--paper:#fbfcf8;--soft:#eef5e9;font-family:system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}header{background:#113f3d;color:white}header>div,main{max-width:980px;margin:auto;padding:36px 28px}.topic{font-size:.87rem;font-weight:650;letter-spacing:.04em;color:#d0f0bf}h1{font:700 clamp(2.8rem,8vw,5.1rem)/1.07 Georgia,serif;letter-spacing:-.05em;margin:.22em 0}header p{margin:12px 0 0;font-size:1.04rem;line-height:1.6}main{padding-top:24px;padding-bottom:72px}.guide{display:flex;flex-wrap:wrap;gap:12px 26px;background:var(--soft);border-radius:12px;padding:15px 20px;font-size:.95rem}.guide b{color:var(--teal)}.heading,.footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.heading{margin:32px 0 8px}h2{font:700 1.85rem Georgia,serif;margin:0}.count{font-size:.95rem;font-weight:600}.track{height:5px;background:#dce7dc;border-radius:4px;overflow:hidden;margin:12px 0 16px}.track span{display:block;width:0;height:100%;background:#167467}.row{display:grid;grid-template-columns:2rem minmax(8em,1fr) auto;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:15px 6px}.num{font-variant-numeric:tabular-nums;font-size:.85rem;color:#486963}.word{font:700 1.52rem Georgia,serif}.choices{display:flex;gap:8px}.choice{position:relative;min-width:0}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice span,button{display:block;border:1px solid #9db5ac;border-radius:9px;padding:10px 15px;cursor:pointer;font:600 1rem/1.35 system-ui;text-align:center}.choice span{background:white;min-width:5.7em}.choice input:checked+span{background:var(--teal);color:white;border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}.choice input:focus-visible+span,button:focus-visible{outline:3px solid #c46516;outline-offset:3px}.choice input:disabled+span{cursor:default}.feedback{grid-column:2/-1;margin:0;line-height:1.6}.feedback b{color:#09594e}.feedback .wrong{color:#963e25}.feedback mark{background:#f9dd8e;color:#253028;font-weight:800;border-radius:3px;padding:1px 3px}.footer{margin-top:24px}button{background:var(--teal);border-color:var(--teal);color:white;padding:13px 22px}.result{margin:24px 0;padding:24px;border:1px solid #a9c7aa;border-radius:12px;background:var(--soft)}.result p{margin:8px 0 0}.result button{margin-top:14px}.warning{color:#923e28;font-weight:600;margin:0}[hidden]{display:none!important}
+@media(max-width:660px){header>div,main{padding-left:18px;padding-right:18px}.row{grid-template-columns:1.6rem 1fr;padding:15px 0;gap:8px}.choices{grid-column:1/-1}.choice{flex:1}.choice span{min-width:0;padding:10px 3px}.feedback{grid-column:1/-1}.guide{gap:5px 16px}.heading{gap:6px}.heading h2{font-size:1.5rem}}
+</style>
+<header><div><div class="topic">Valencià · El cos humà</div><h1>Troba la tònica</h1><p>Digues cada paraula en veu alta i tria si és aguda, plana o esdrúixola.</p></div></header>
+<main>
+<aside class="guide" aria-label="Recorda la posició de la síl·laba tònica"><span><b>Aguda</b> · última</span><span><b>Plana</b> · penúltima</span><span><b>Esdrúixola</b> · antepenúltima</span></aside>
+<div class="heading"><h2>Les paraules</h2><span class="count" id="progress"></span></div>
+<div class="track" aria-hidden="true"><span id="bar"></span></div>
+<section id="result" class="result" hidden><h2 id="score" tabindex="-1"></h2><p id="summary"></p><button id="restart" type="button">Torna a fer el test</button></section>
+<form id="test" novalidate><div id="rows"></div><div class="footer"><p class="warning" id="warning" role="alert"></p><button id="grade" type="submit">Corregeix el test</button></div></form>
+<noscript>Activa JavaScript per a fer el test.</noscript>
+</main>
+<script>
+'use strict';
+// Each entry contains its syllables and the zero-based index of its stressed syllable.
+const words = [
+  ['cra-ni',0], ['ge-noll',1], ['pes-ta-nyes',1], ['fè-mur',0],
+  ['pe-ro-né',2], ['me-no-vell',2], ['tí-bi-a',0], ['es-tèr-num',1],
+  ['rò-tu-la',0], ['vèr-te-bra',0], ['a-vant-braç',2], ['col-ze',0],
+  ['pul-mó',1], ['man-dí-bu-la',1], ['gal-ta',0], ['ca-nell',1],
+  ['cla-ví-cu-la',1], ['mus-cle',0], ['trà-que-a',0], ['ta-ló',1]
+].map(([split, stress]) => {
+  const syllables = split.split('-');
+  return {word:syllables.join(''), syllables, stress, answer:syllables.length-1-stress};
+});
+const types = ['Aguda','Plana','Esdrúixola'];
+const form = document.querySelector('#test');
+const rows = document.querySelector('#rows');
+const warning = document.querySelector('#warning');
+const result = document.querySelector('#result');
+const grade = document.querySelector('#grade');
+const groups = words.map(({word}, i) => {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `<span class="num" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
+    <span class="word" id="word-${i}">${word}</span>
+    <div class="choices" role="radiogroup" aria-labelledby="word-${i}"></div>
+    <p class="feedback" hidden></p>`;
+  row.querySelector('.choices').innerHTML = types.map((type,k) =>
+    `<label class="choice"><input type="radio" name="word-${i}" value="${k}"><span>${type}</span></label>`
+  ).join('');
+  rows.append(row);
+  return row;
+});
+function updateProgress(){
+  const answered = rows.querySelectorAll('input:checked').length;
+  document.querySelector('#progress').textContent = `${answered} de ${words.length} respostes`;
+  document.querySelector('#bar').style.width = `${100*answered/words.length}%`;
+  warning.textContent = '';
+}
+form.addEventListener('change', updateProgress);
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!result.hidden) return;
+  const answers = groups.map(row => row.querySelector('input:checked'));
+  const missing = answers.filter(answer => !answer).length;
+  if (missing){
+    warning.textContent = missing === 1 ? 'Queda una paraula per respondre.' : `Queden ${missing} paraules per respondre.`;
+    groups[answers.indexOf(null)].querySelector('input').focus();
+    return;
+  }
+  let correct = 0;
+  words.forEach(({answer, syllables, stress}, i) => {
+    const right = Number(answers[i].value) === answer;
+    if (right) correct++;
+    const breakdown = syllables.map((s,k) => k === stress ? `<mark>${s}</mark>` : s).join('·');
+    const feedback = groups[i].querySelector('.feedback');
+    const verdict = right ? '<b>Encert!</b>' : '<b class="wrong">Cal repassar-la.</b>';
+    feedback.innerHTML = `${verdict} ${breakdown} · <strong>${types[answer]}</strong>`;
+    feedback.hidden = false;
+  });
+  rows.querySelectorAll('input').forEach(input => {input.disabled = true});
+  grade.hidden = true;
+  const score = (10*correct/words.length).toLocaleString('ca-ES');
+  document.querySelector('#score').textContent = `Nota: ${score} / 10`;
+  document.querySelector('#summary').textContent = `Has encertat ${correct} de ${words.length} paraules. Revisa les solucions: la síl·laba tònica està ressaltada.`;
+  result.hidden = false;
+  document.querySelector('#score').focus();
+  result.scrollIntoView({block:'start'});
+});
+document.querySelector('#restart').addEventListener('click', () => {
+  form.reset();
+  rows.querySelectorAll('input').forEach(input => {input.disabled = false});
+  groups.forEach(row => {row.querySelector('.feedback').hidden = true});
+  result.hidden = true;
+  grade.hidden = false;
+  updateProgress();
+  groups[0].querySelector('input').focus();
+});
+updateProgress();
+</script>
+</html>
