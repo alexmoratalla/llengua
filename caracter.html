@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ca-valencia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Com és? · Valencià</title><link rel="stylesheet" href="practica.css"><script defer src="practica.js"></script></head>
+<body><header><div><span class="topic">Valencià · El caràcter</span><nav aria-label="Altres activitats"><a href="index.html">Troba la tònica</a><a href="parelles.html">Paraules i dibuixos</a><a href="accent.html">Posa l’accent</a><a href="oracions.html">Classifica les oracions</a><a href="zones.html">On és al cos?</a></nav><h1>Com és el personatge?</h1><p>Llig què fa cada personatge i completa la frase amb l’adjectiu que millor explica la seua manera de ser.</p></div></header>
+<main><form class="card" id="quiz"><p class="count" id="count"></p>
+<div class="prompt"><div><p class="scene" id="scene"></p><h2 id="phrase" tabindex="-1"></h2></div></div>
+<fieldset id="group"><legend>Quina paraula completa la frase?</legend><div class="options" id="options"></div></fieldset>
+<p class="notice" id="notice" role="alert"></p><div id="feedback" aria-live="polite"></div><button class="primary" id="action">Comprova</button></form>
+<section class="card" id="result" hidden><h2 id="score" tabindex="-1"></h2><p id="summary"></p><button id="restart" class="primary">Torna a jugar</button><h3>Repassa les solucions</h3><div id="review"></div></section>
+<noscript>Activa JavaScript per a jugar.</noscript></main><script type="application/json" id="activity">{
+  "kind": "caracter",
+  "items": [
+    {
+      "scene": "Laia entra a classe amb un somriure d’orella a orella. Canta mentre penja la motxilla i contagia el bon humor.",
+      "stem": "Laia és",
+      "answer": "alegre",
+      "choices": [
+        "alegre",
+        "tímida",
+        "poruga"
+      ],
+      "reason": "El somriure, la cançó i el bon humor mostren la seua alegria."
+    },
+    {
+      "scene": "Mentre espera l’autobús, Aina mou els peus, s’alça del banc i torna a seure. Li costa estar quieta.",
+      "stem": "Aina és",
+      "answer": "inquieta",
+      "choices": [
+        "inquieta",
+        "tranquil·la",
+        "silenciosa"
+      ],
+      "reason": "Alçar-se i moure els peus una vegada i una altra indica inquietud."
+    },
+    {
+      "scene": "Mar sap la resposta, però quan tota la classe la mira, es posa roja i li fa vergonya parlar.",
+      "stem": "Mar és",
+      "answer": "tímida",
+      "choices": [
+        "tímida",
+        "optimista",
+        "inquieta"
+      ],
+      "reason": "La pista és la vergonya que sent quan ha de parlar davant dels altres."
+    },
+    {
+      "scene": "A Pau li encanta convertir-ho tot en un joc. Fins i tot proposa una partida de mímica mentre espera el dinar.",
+      "stem": "Pau és",
+      "answer": "juganer",
+      "choices": [
+        "juganer",
+        "xarrador",
+        "cooperador"
+      ],
+      "reason": "Aprofita qualsevol ocasió per a jugar."
+    },
+    {
+      "scene": "Quan sent un tro, Núria s’amaga davall de la manta. Els sorolls forts li fan molta por.",
+      "stem": "Núria és",
+      "answer": "poruga",
+      "choices": [
+        "poruga",
+        "alegre",
+        "tímida"
+      ],
+      "reason": "S’amaga perquè té por del tro."
+    },
+    {
+      "scene": "Al matí, Ona camina de puntetes i deixa les claus damunt de la taula sense fer cap soroll.",
+      "stem": "Ona és",
+      "answer": "silenciosa",
+      "choices": [
+        "silenciosa",
+        "inquieta",
+        "optimista"
+      ],
+      "reason": "Camina i deixa les coses sense fer soroll."
+    },
+    {
+      "scene": "El planter de Joan encara no té cap brot. Ell diu: «Amb un poc d’aigua i uns dies més, segur que creixerà».",
+      "stem": "Joan és",
+      "answer": "optimista",
+      "choices": [
+        "optimista",
+        "juganer",
+        "xarrador"
+      ],
+      "reason": "Encara que no veu cap brot, confia que el resultat serà bo."
+    },
+    {
+      "scene": "El tren s’ha endarrerit. Rosa seu al banc, respira a poc a poc i espera amb calma.",
+      "stem": "Rosa és",
+      "answer": "tranquil·la",
+      "choices": [
+        "tranquil·la",
+        "inquieta",
+        "poruga"
+      ],
+      "reason": "Manté la calma encara que ha d’esperar."
+    },
+    {
+      "scene": "Durant el viatge, Biel conta una anècdota darrere de l’altra. Quan acaba un tema, ja en té un altre per a continuar parlant.",
+      "stem": "Biel és",
+      "answer": "xarrador",
+      "choices": [
+        "xarrador",
+        "imaginatiu",
+        "juganer"
+      ],
+      "reason": "Li agrada conversar i sempre té alguna cosa a dir."
+    },
+    {
+      "scene": "Quan arriba una alumna nova, Àlex la saluda, li oferix un lloc al seu costat i li parla amb molta cortesia.",
+      "stem": "Àlex és",
+      "answer": "amable",
+      "choices": [
+        "amable",
+        "juganer",
+        "optimista"
+      ],
+      "reason": "Tracta l’alumna nova amb atenció i cortesia."
+    },
+    {
+      "scene": "A partir d’una caixa buida, Marc inventa una ciutat que flota entre els núvols i s’imagina qui hi viu.",
+      "stem": "Marc és",
+      "answer": "imaginatiu",
+      "choices": [
+        "imaginatiu",
+        "xarrador",
+        "cooperador"
+      ],
+      "reason": "Inventa llocs i personatges que només existixen en la seua imaginació."
+    },
+    {
+      "scene": "Per a fer el mural, Pol acorda amb el grup què farà cadascú, compartix el material i pinta la seua part.",
+      "stem": "Pol és",
+      "answer": "cooperador",
+      "choices": [
+        "cooperador",
+        "juganer",
+        "xarrador"
+      ],
+      "reason": "Treballa amb els altres per a acabar una tasca comuna."
+    }
+  ]
+}</script></body></html>
